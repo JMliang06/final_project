@@ -1,0 +1,12 @@
+name: AgentSwitch submission
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+permissions: {}
+jobs:
+  notify:
+    if: github.repository == 'jwentong/final_project'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo '已收到提交。成绩请查看公开评测工作流及 PR 评论。'
