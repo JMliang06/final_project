@@ -39,13 +39,3 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ steps.current.outputs.pr }}
         run: gh api --silent -X POST repos/jwentong/final_project/actions/workflows/public.yml/dispatches -f ref=main -f "inputs[pr]=$PR"
-      - name: 发起教师评测
-        if: always() && !cancelled() && steps.current.outputs.sha != ''
-        env:
-          GH_TOKEN: ${{ secrets.BENCHMARK_DISPATCH_TOKEN }}
-          PR: ${{ steps.current.outputs.pr }}
-          SHA: ${{ steps.current.outputs.sha }}
-        run: |
-          set -eu
-          test -n "$GH_TOKEN" || { echo "::error::请配置教师评测凭据"; exit 1; }
-          gh api --silent -X POST repos/jwentong/AgentSwitch-Private-Benchmark/actions/workflows/pr-grade.yml/dispatches -f ref=main -f "inputs[pr]=$PR" -f "inputs[sha]=$SHA"

@@ -1,8 +1,6 @@
 name: 期末项目成绩看板
 on:
-  workflow_run:
-    workflows: ["公开评测"]
-    types: [completed]
+  workflow_call:
   workflow_dispatch:
   schedule:
     - cron: '17 */3 * * *'
