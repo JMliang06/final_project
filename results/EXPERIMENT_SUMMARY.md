@@ -2,7 +2,7 @@
 
 - 随机种子：42
 - 对比策略：static, random, round_robin, least_load, custom
-- 绘图后端：内置 SVG（未安装 matplotlib）
+- 绘图后端：matplotlib PNG
 
 ## 图1 到达率 vs 按时完成率
 
